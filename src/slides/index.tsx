@@ -8,6 +8,14 @@ import { GridSlide } from "./principles/grid";
 import { HierarchySlide } from "./principles/hierarchy";
 import { TypographySlide } from "./principles/typography";
 import { WhiteSpaceSlide } from "./principles/white-space";
+import { BacklogSlide } from "./product/backlog";
+import { BigJourneysSlide } from "./product/big-journeys";
+import { TargetJourneySlide, UserJourneySlide } from "./product/journeys";
+import { PersonaSlide } from "./product/persona";
+import { ResearchSlide } from "./product/research";
+import { SitemapSlide } from "./product/sitemap";
+import { UserStoriesSlide } from "./product/user-stories";
+import { ValuePropositionSlide } from "./product/value-proposition";
 import { DrawSlide } from "./svg/draw";
 import { FollowPathSlide } from "./svg/follow-path";
 import { IconsSlide } from "./svg/icons";
@@ -57,6 +65,15 @@ const slides: Record<string, ReactElement> = {
   "svg-animation/icons": <IconsSlide />,
   "svg-animation/follow-a-path": <FollowPathSlide />,
   "svg-animation/loaders": <LoadersSlide />,
+  "product-design/research": <ResearchSlide />,
+  "product-design/personas": <PersonaSlide />,
+  "product-design/user-journeys": <UserJourneySlide />,
+  "product-design/target-journey": <TargetJourneySlide />,
+  "product-design/value-proposition": <ValuePropositionSlide />,
+  "product-design/big-journeys": <BigJourneysSlide />,
+  "product-design/sitemap": <SitemapSlide />,
+  "product-design/user-stories": <UserStoriesSlide />,
+  "product-design/backlog": <BacklogSlide />,
 };
 
 export function getSlide(topic: string, lesson: string) {

@@ -8,9 +8,9 @@ import { SvgDemo } from "./demo";
 const code = `.line { transform-box: fill-box; transform-origin: center;
         transition: transform 200ms ease-out, opacity 200ms ease-out; }
 
-[aria-expanded="true"] .top    { transform: translateY(6px) rotate(45deg); }
-[aria-expanded="true"] .middle { opacity: 0; }
-[aria-expanded="true"] .bottom { transform: translateY(-6px) rotate(-45deg); }`;
+.open .top    { transform: translateY(6px) rotate(45deg); }
+.open .middle { opacity: 0; }
+.open .bottom { transform: translateY(-6px) rotate(-45deg); }`;
 
 type Part = { d: string; origin: string; on: { transform?: string; opacity?: number } };
 

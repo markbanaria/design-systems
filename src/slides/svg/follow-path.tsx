@@ -10,7 +10,10 @@ const code = `.package {
   offset-path: path("M50 190C150 190 150 60 260 60 ...");
   animation: travel 3s ease-in-out both;
 }
-@keyframes travel { from { offset-distance: 0% } to { offset-distance: 100% } }`;
+@keyframes travel {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}`;
 
 export function FollowPathSlide() {
   return (

@@ -9,7 +9,10 @@ const line = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round", pa
 const code = `<path pathLength="1" class="draw" d="..." />
 
 .draw { stroke-dasharray: 1; animation: draw 1.2s ease-in-out both; }
-@keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }`;
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}`;
 
 export function DrawSlide() {
   return (
