@@ -20,7 +20,7 @@ export function SlideFrame({ title, children, states = [], initialState = 0, foo
   return (
     <article className="grid flex-1 gap-8 p-5 lg:min-h-0 lg:grid-cols-3 lg:gap-10 lg:p-10">
       <div className="flex min-w-0 flex-col gap-6 border-t-4 border-foreground pt-3">
-        <h1 className="text-[clamp(2.25rem,3.9vw,5rem)] leading-[0.98] font-bold tracking-[-0.035em] text-balance">
+        <h1 className="text-[clamp(2.25rem,3.9vw,5rem)] leading-[0.98] font-bold tracking-[-0.035em] text-balance transition-colors hover:text-[#727272]">
           {title}
         </h1>
         <div className="max-w-[34ch] text-[clamp(1.125rem,1.45vw,1.75rem)] leading-snug">
