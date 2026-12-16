@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Product name] design system</title>
+
+<!--
+  FOR AGENTS
+  This file is the source of truth for this product's interface.
+  1. Read the tokens below, then the rules in <main id="rules">.
+  2. Copy the component styles and the markup in <section id="showcase">.
+  3. Use only these tokens. Do not add colors, font sizes or border styles.
+  4. If a request conflicts with a rule, follow the rule and say so.
+
+  FOR PEOPLE
+  Change the tokens, replace text in [brackets], and edit the rules.
+  Token values are written only here; the page reads them from here.
+-->
+
+<style id="tokens">
+:root {
+  /* Color */
+  --color-action: #0046ad;      /* buttons and links only */
+  --color-on-action: #ffffff;   /* text on --color-action */
+  --color-text: #000000;
+  --color-background: #ffffff;
+  --color-gray-box: #fafafa;
+  --color-border: #dcdcdc;
+  --color-disabled-text: #707070;
+
+  /* Type */
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --line-height: 1.3;
+  --size-body: 14px;            /* all body copy, and subheaders in bold */
+  --size-header-small: 21px;    /* page headers */
+  --size-header-medium: 24px;
+  --size-header-large: 32px;
+  --size-banner-small: 40px;    /* banner headers */
+  --size-banner-large: 64px;
+
+  /* Components */
+  --control-height: 40px;       /* minimum height of buttons and inputs */
+  --avatar-size: 72px;
+  --border: 1px solid var(--color-border);
+  --radius: 0px;
+}
+</style>
+
+<style id="components">
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-background); color: var(--color-text); font: var(--size-body) / var(--line-height) var(--font); }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+button, input { font: inherit; color: inherit; }
+a { color: var(--color-action); }
+:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+
+/* Type */
+.banner-large { font-size: var(--size-banner-large); font-weight: 700; }
+.banner-small { font-size: var(--size-banner-small); font-weight: 700; }
+.header-large { font-size: var(--size-header-large); font-weight: 700; }
+.header-medium { font-size: var(--size-header-medium); font-weight: 700; }
+.header-small { font-size: var(--size-header-small); font-weight: 700; }
+.subheader { font-size: var(--size-body); font-weight: 700; }
+
+/* Buttons */
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-height); padding: 0 16px; border: 1px solid var(--color-action); border-radius: var(--radius); background: var(--color-background); color: var(--color-action); font-weight: 700; cursor: pointer; }
+.button:hover { background: var(--color-gray-box); }
+.button-solid, .button-solid:hover { background: var(--color-action); color: var(--color-on-action); }
+.button-neutral { border-color: var(--color-border); color: var(--color-text); }
+.button-icon { width: var(--control-height); padding: 0; border-color: transparent; color: var(--color-text); }
+.button:disabled { border-color: var(--color-border); background: var(--color-gray-box); color: var(--color-disabled-text); cursor: not-allowed; }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Surfaces */
+.card { padding: 16px; border: var(--border); border-radius: var(--radius); background: var(--color-background); }
+.gray-box { padding: 16px; border: var(--border); border-radius: var(--radius); background: var(--color-gray-box); }
+.avatar { display: grid; place-items: center; flex: none; width: var(--avatar-size); height: var(--avatar-size); border: var(--border); border-radius: 50%; background: var(--color-gray-box); font-size: var(--size-header-small); font-weight: 700; }
+
+/* Inputs */
+.field { display: block; }
+.field-label { display: block; margin-bottom: 6px; font-weight: 700; }
+.input { width: 100%; min-height: var(--control-height); padding: 0 12px; border: var(--border); border-radius: var(--radius); background: var(--color-background); }
+.input:disabled { background: var(--color-gray-box); color: var(--color-disabled-text); opacity: 1; cursor: not-allowed; }
+.field-hint { display: block; margin-top: 6px; }
+
+/* Layouts */
+.banner { padding: 48px 32px; border-bottom: var(--border); background: var(--color-gray-box); }
+.centered { display: grid; place-items: center; padding: 64px 32px; }
+.centered > .card { width: 100%; max-width: 340px; padding: 32px; }
+.list { padding: 0; border: var(--border); list-style: none; }
+.list > li { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px; }
+.list > li + li { border-top: var(--border); }
+.details { display: grid; grid-template-columns: 1fr 220px; align-items: start; gap: 32px; padding: 32px; }
+
+/* Navigation */
+.side-nav { display: flex; flex-direction: column; gap: 4px; width: 220px; padding: 12px; border-right: var(--border); }
+.nav-group { border: 1px solid transparent; border-radius: var(--radius); }
+.nav-group.active { border-color: var(--color-border); background: var(--color-gray-box); }
+.nav-link { display: flex; align-items: center; gap: 12px; min-height: var(--control-height); padding: 0 10px; color: var(--color-text); text-decoration: none; }
+.nav-link:hover { background: var(--color-gray-box); }
+.nav-link[aria-current], .nav-group.active > .nav-link:first-child { font-weight: 700; }
+.nav-child { padding-left: 42px; }
+.side-nav-toggle { margin-top: auto; }
+.side-nav.collapsed { width: 67px; }
+.side-nav.collapsed .nav-text, .side-nav.collapsed .nav-child { display: none; }
+.top-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 12px 20px; border-bottom: var(--border); }
+.top-nav .nav-link[aria-current] { background: var(--color-gray-box); outline: var(--border); outline-offset: -1px; }
+.user-menu { position: relative; margin-left: auto; }
+.user-menu summary { list-style: none; cursor: pointer; font-weight: 700; }
+.user-menu summary::-webkit-details-marker { display: none; }
+.user-menu-list { position: absolute; right: 0; z-index: 1; width: 190px; border: var(--border); background: var(--color-background); }
+
+/* Helpers */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: grid; gap: 16px; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.push { margin-left: auto; }
+@media (max-width: 640px) { .details { grid-template-columns: 1fr; } }
+</style>
+
+<style id="this-page-only">
+.doc { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+.doc section { margin-top: 48px; }
+.doc section > h3 { margin-bottom: 12px; }
+#rules ul { max-width: 68ch; padding-left: 18px; }
+#rules li { margin-top: 6px; }
+.example { margin-top: 16px; border: var(--border); overflow: hidden; }
+.example.open { overflow: visible; }
+.example-name { margin-top: 32px; }
+.swatch { height: 72px; margin-bottom: 8px; border: var(--border); }
+code { font: inherit; font-weight: 700; }
+</style>
+</head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<header class="banner">
+  <div style="max-width:912px;margin:0 auto">
+    <h1 class="banner-small">[Product name] design system</h1>
+    <p>[What the product does], for [the people who use it].</p>
+  </div>
+</header>
+
+<main id="rules" class="doc">
+  <h2 class="header-large">Rules</h2>
+
+  <section id="rules-color">
+    <h3 class="header-small">Color</h3>
+    <ul>
+      <li>Keep the interface neutral. Use <code data-token="--color-action">--color-action</code> only on things people can act on.</li>
+      <li>The page background is always <code data-token="--color-background">--color-background</code>.</li>
+      <li>Text is <code data-token="--color-text">--color-text</code>, for contrast.</li>
+      <li>Every border is <code data-token="--color-border">--color-border</code>.</li>
+      <li>Gray boxes use <code data-token="--color-gray-box">--color-gray-box</code> with the same border.</li>
+      <li>Never use color for decoration.</li>
+    </ul>
+  </section>
+
+  <section id="rules-typography">
+    <h3 class="header-small">Typography</h3>
+    <ul>
+      <li>Use one typeface: <code data-token="--font">--font</code>.</li>
+      <li>All body copy is <code data-token="--size-body">--size-body</code>.</li>
+      <li>Subheaders are body size in bold.</li>
+      <li>Page headers are <code data-token="--size-header-small">--size-header-small</code>, <code data-token="--size-header-medium">--size-header-medium</code> or <code data-token="--size-header-large">--size-header-large</code>.</li>
+      <li>Banner headers are <code data-token="--size-banner-small">--size-banner-small</code> or <code data-token="--size-banner-large">--size-banner-large</code>.</li>
+      <li>Never use a size in between. Show difference with weight first.</li>
+      <li>Line spacing is <code data-token="--line-height">--line-height</code>.</li>
+    </ul>
+  </section>
+
+  <section id="rules-buttons">
+    <h3 class="header-small">Buttons</h3>
+    <ul>
+      <li>Buttons are at least <code data-token="--control-height">--control-height</code> high, so they are easy to tap.</li>
+      <li>Each page has one main action. It is the only solid button.</li>
+      <li>Other buttons are outlined in the action color.</li>
+      <li>Minor buttons, or many buttons in one place, are neutral.</li>
+      <li>Icon buttons are always black and always have an <code>aria-label</code>.</li>
+    </ul>
+  </section>
+
+  <section id="rules-cards">
+    <h3 class="header-small">Cards and avatars</h3>
+    <ul>
+      <li>Cards are white with the standard border. No shadows.</li>
+      <li>Avatars are <code data-token="--avatar-size">--avatar-size</code>.</li>
+    </ul>
+  </section>
+
+  <section id="rules-inputs">
+    <h3 class="header-small">Inputs</h3>
+    <ul>
+      <li>Inputs are at least <code data-token="--control-height">--control-height</code> high.</li>
+      <li>Labels sit outside the field and are always visible. Never use a placeholder as the label.</li>
+      <li>Disabled inputs must look disabled: gray box background and gray text.</li>
+    </ul>
+  </section>
+
+  <section id="rules-layouts">
+    <h3 class="header-small">Layouts</h3>
+    <ul>
+      <li>Banner view: introduce something and lead to one action.</li>
+      <li>Centered view: complete one short task, such as signing in.</li>
+      <li>List view: scan many items and pick one.</li>
+      <li>Details view: a top banner names the item and the page explains it.</li>
+    </ul>
+  </section>
+
+  <section id="rules-navigation">
+    <h3 class="header-small">Navigation</h3>
+    <ul>
+      <li>Side nav items have an icon and text.</li>
+      <li>The active group has a subtle gray box behind it.</li>
+      <li>The side nav can collapse to icons and expand again.</li>
+      <li>Top nav has the main links on the left and the user menu on the right.</li>
+    </ul>
+  </section>
+</main>
+
+<section id="showcase" class="doc">
+  <h2 class="header-large">Showcase</h2>
+
+  <section id="show-color">
+    <h3 class="header-small">Color</h3>
+    <div class="columns" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+      <div><div class="swatch" style="background:var(--color-background)"></div><p class="subheader">Background</p><p data-value="--color-background">--color-background</p></div>
+      <div><div class="swatch" style="background:var(--color-gray-box)"></div><p class="subheader">Gray box</p><p data-value="--color-gray-box">--color-gray-box</p></div>
+      <div><div class="swatch" style="background:var(--color-border)"></div><p class="subheader">Border</p><p data-value="--color-border">--color-border</p></div>
+      <div><div class="swatch" style="background:var(--color-text)"></div><p class="subheader">Text</p><p data-value="--color-text">--color-text</p></div>
+      <div><div class="swatch" style="background:var(--color-action)"></div><p class="subheader">Action</p><p data-value="--color-action">--color-action</p></div>
+    </div>
+  </section>
+
+  <section id="show-typography">
+    <h3 class="header-small">Typography</h3>
+    <ul class="list">
+      <li><span class="banner-large">Banner</span><span class="push" data-value="--size-banner-large">--size-banner-large</span></li>
+      <li><span class="banner-small">Banner</span><span class="push" data-value="--size-banner-small">--size-banner-small</span></li>
+      <li><span class="header-large">Page header</span><span class="push" data-value="--size-header-large">--size-header-large</span></li>
+      <li><span class="header-medium">Page header</span><span class="push" data-value="--size-header-medium">--size-header-medium</span></li>
+      <li><span class="header-small">Page header</span><span class="push" data-value="--size-header-small">--size-header-small</span></li>
+      <li><span class="subheader">Subheader</span><span class="push" data-value="--size-body">--size-body</span></li>
+      <li><span>Body copy</span><span class="push" data-value="--size-body">--size-body</span></li>
+    </ul>
+  </section>
+
+  <section id="show-buttons">
+    <h3 class="header-small">Buttons</h3>
+    <div class="row">
+      <button type="button" class="button button-solid">Main action</button>
+      <button type="button" class="button">Other action</button>
+      <button type="button" class="button button-neutral">Minor action</button>
+      <button type="button" class="button" disabled>Disabled</button>
+      <button type="button" class="button button-icon" aria-label="Edit"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+      <button type="button" class="button button-icon" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+    </div>
+  </section>
+
+  <section id="show-cards">
+    <h3 class="header-small">Cards and avatars</h3>
+    <div class="columns">
+      <div class="card row"><span class="avatar">MO</span><div><p class="subheader">Maya Okafor</p><p>Product designer</p></div></div>
+      <div class="card"><p class="subheader">Card</p><p>White, with the standard border.</p></div>
+      <div class="gray-box"><p class="subheader">Gray box</p><p>For supporting information.</p></div>
+    </div>
+  </section>
+
+  <section id="show-inputs">
+    <h3 class="header-small">Inputs</h3>
+    <div class="columns">
+      <label class="field"><span class="field-label">Full name</span><input class="input" value="Maya Okafor"></label>
+      <label class="field"><span class="field-label">City</span><input class="input"></label>
+      <label class="field"><span class="field-label">Email</span><input class="input" value="maya@example.com" disabled><span class="field-hint">Managed by your company.</span></label>
+    </div>
+  </section>
+
+  <section id="show-layouts">
+    <h3 class="header-small">Layouts</h3>
+
+    <h4 class="subheader example-name">Banner view</h4>
+    <div class="example">
+      <div class="banner">
+        <p class="banner-large">Learn by making</p>
+        <p style="margin:8px 0 24px">Hands-on courses for product teams.</p>
+        <button type="button" class="button button-solid">Join a course</button>
+      </div>
+      <div class="columns" style="padding:32px">
+        <div class="card"><p class="subheader">Principles</p><p>Color, type, space and grids.</p></div>
+        <div class="card"><p class="subheader">Systems</p><p>Build a style guide that lasts.</p></div>
+        <div class="card"><p class="subheader">Product</p><p>From personas to a backlog.</p></div>
+      </div>
+    </div>
+
+    <h4 class="subheader example-name">Centered view</h4>
+    <div class="example centered">
+      <div class="card stack">
+        <p class="header-medium">Sign in</p>
+        <label class="field"><span class="field-label">Email</span><input class="input" type="email"></label>
+        <label class="field"><span class="field-label">Password</span><input class="input" type="password" autocomplete="off"></label>
+        <button type="button" class="button button-solid">Sign in</button>
+        <button type="button" class="button">Use a sign-in link</button>
+      </div>
+    </div>
+
+    <h4 class="subheader example-name">List view</h4>
+    <div class="example" style="padding:32px">
+      <div class="row" style="margin-bottom:24px"><p class="header-large">Sessions</p><button type="button" class="button button-solid push">Add session</button></div>
+      <ul class="list">
+        <li><span class="subheader">Color</span><span>Monday, 9:00</span><button type="button" class="button button-neutral push">Open</button></li>
+        <li><span class="subheader">Typography</span><span>Monday, 11:00</span><button type="button" class="button button-neutral push">Open</button></li>
+        <li><span class="subheader">White space</span><span>Tuesday, 9:00</span><button type="button" class="button button-neutral push">Open</button></li>
+      </ul>
+    </div>
+
+    <h4 class="subheader example-name">Details view</h4>
+    <div class="example">
+      <div class="banner row" style="padding:32px">
+        <span class="avatar">MO</span>
+        <div><p class="banner-small">Maya Okafor</p><p>Product designer</p></div>
+        <button type="button" class="button button-solid push">Message</button>
+      </div>
+      <div class="details">
+        <div><p class="header-small">About</p><p style="margin-top:8px">Leads design for the payments team and runs the weekly critique.</p></div>
+        <div class="gray-box stack"><div><p class="subheader">Email</p><p>maya@example.com</p></div><div><p class="subheader">Team</p><p>Payments</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="show-navigation">
+    <h3 class="header-small">Navigation</h3>
+
+    <h4 class="subheader example-name">Side nav</h4>
+    <div class="example" style="display:flex;min-height:380px">
+      <nav class="side-nav" aria-label="Side nav example">
+        <div class="nav-group"><a class="nav-link" href="#show-navigation" title="Home"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg><span class="nav-text">Home</span></a></div>
+        <div class="nav-group active">
+          <a class="nav-link" href="#show-navigation" title="Projects"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="nav-text">Projects</span></a>
+          <a class="nav-link nav-child" href="#show-navigation" aria-current="page">Active</a>
+          <a class="nav-link nav-child" href="#show-navigation">Archive</a>
+        </div>
+        <div class="nav-group"><a class="nav-link" href="#show-navigation" title="People"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span class="nav-text">People</span></a></div>
+        <button type="button" class="button button-icon side-nav-toggle" aria-label="Collapse or expand side nav" aria-expanded="true"
+          onclick="this.setAttribute('aria-expanded', !this.parentElement.classList.toggle('collapsed'))"><svg class="icon" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      </nav>
+      <div style="padding:32px"><p class="header-large">Active projects</p></div>
+    </div>
+
+    <h4 class="subheader example-name">Top nav</h4>
+    <div class="example open" style="min-height:220px">
+      <nav class="top-nav" aria-label="Top nav example">
+        <a class="nav-link" href="#show-navigation">Home</a>
+        <a class="nav-link" href="#show-navigation" aria-current="page">Projects</a>
+        <a class="nav-link" href="#show-navigation">People</a>
+        <details class="user-menu" open>
+          <summary class="nav-link">Maya Okafor <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="user-menu-list">
+            <a class="nav-link" href="#show-navigation">Profile</a>
+            <a class="nav-link" href="#show-navigation">Account settings</a>
+            <a class="nav-link" href="#show-navigation">Sign out</a>
+          </div>
+        </details>
+      </nav>
+      <div style="padding:32px"><p class="header-large">Projects</p></div>
+    </div>
+  </section>
+</section>
+
+<script>
+/* Documentation only: prints token names and values. Products do not need it. */
+const styles = getComputedStyle(document.documentElement);
+const value = (token) => styles.getPropertyValue(token).trim();
+document.querySelectorAll("[data-token]").forEach((el) => { el.textContent = `${el.dataset.token} (${value(el.dataset.token)})`; });
+document.querySelectorAll("[data-value]").forEach((el) => { el.textContent = value(el.dataset.value); });
+</script>
+</body>
+</html>
