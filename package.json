@@ -6,7 +6,8 @@
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start -p 3100",
-    "lint": "eslint"
+    "lint": "eslint",
+    "skill": "cp public/design-system.html .claude/skills/design-system-interview/template.html && rm -f public/design-system-interview.zip && cd .claude/skills && zip -qr ../../public/design-system-interview.zip design-system-interview -x '*.DS_Store'"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

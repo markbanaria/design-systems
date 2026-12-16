@@ -1,0 +1,22 @@
+/* Demos for the Animation and SVG Animation sections. */
+@keyframes mo-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mo-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mo-spin { to { transform: rotate(360deg); } }
+@keyframes mo-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes mo-pulse { 50% { opacity: 0.4; } }
+
+.mo-draw { stroke-dasharray: 1; animation: mo-draw 1200ms ease-in-out both; }
+.mo-fade { animation: mo-fade 300ms ease-out both; }
+.mo-spin { animation: mo-spin 4s linear infinite; }
+.mo-spin-center { transform-box: fill-box; transform-origin: center; }
+.mo-travel { animation: mo-travel 3s ease-in-out both; }
+.mo-loader { transform-box: fill-box; transform-origin: center; animation: mo-spin 900ms linear infinite; }
+.mo-pulse { animation: mo-pulse 1600ms ease-in-out infinite; }
+.mo-part { transform-box: view-box; transition: transform 200ms ease-out, opacity 200ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-spin { animation: none; }
+  .mo-draw, .mo-travel, .mo-fade { animation-duration: 1ms; animation-delay: 0ms !important; }
+  .mo-loader { animation: mo-pulse 1600ms ease-in-out infinite; }
+  .mo-part { transition: none; }
+}

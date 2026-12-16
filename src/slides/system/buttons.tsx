@@ -72,6 +72,7 @@ export function ButtonsSlide() {
           "Solid is for the main action. All others are colored outlines.",
           "Minor or repeated buttons go neutral.",
           "Icon buttons are always black.",
+          "On hover, only the background changes: it gets darker.",
         ]}
       />
     </SlideFrame>

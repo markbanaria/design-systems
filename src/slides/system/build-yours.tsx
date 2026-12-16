@@ -24,7 +24,10 @@ export function BuildYoursSlide() {
       title="Build your design system"
       footer={
         <div className="flex flex-wrap gap-2">
-          <a href={TEMPLATE} download className={cn(buttonVariants({ size: "lg" }), "h-11 px-4 text-base")}>
+          <a href="/design-system-interview.zip" download className={cn(buttonVariants({ size: "lg" }), "h-11 px-4 text-base")}>
+            Download skill
+          </a>
+          <a href={TEMPLATE} download className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 px-4 text-base")}>
             Download template
           </a>
           <a
@@ -45,8 +48,8 @@ export function BuildYoursSlide() {
       )}
     >
       <ol className="flex list-decimal flex-col gap-[0.6em] pl-[1.2em]">
-        <li>Download the template. It is one HTML file: rules first, then the showcase.</li>
-        <li>Set your product name, action color and typeface.</li>
+        <li>Install the skill and run /design-system-interview, or edit the template by hand.</li>
+        <li>Choose your product name, typeface and colors.</li>
         <li>Edit the rules until they are yours.</li>
         <li>Give the file to an AI agent with the prompt, and ask for a page.</li>
         <li>Check the page against your rules. Fix the rule, not only the page.</li>

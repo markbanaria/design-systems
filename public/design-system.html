@@ -30,7 +30,9 @@
   --color-disabled-text: #707070;
 
   /* Type */
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; /* body: everything people read or press */
+  --font-accent: var(--font);   /* banner and page headers; same as body unless you add an accent font */
+  --font-mono: ui-monospace, Menlo, Consolas, monospace; /* code, IDs, columns of numbers */
   --line-height: 1.3;
   --size-body: 14px;            /* all body copy, and subheaders in bold */
   --size-header-small: 21px;    /* page headers */
@@ -44,6 +46,11 @@
   --avatar-size: 72px;
   --border: 1px solid var(--color-border);
   --radius: 0px;
+
+  /* Motion */
+  --duration-fast: 100ms;       /* hover and press */
+  --duration: 200ms;            /* menus, panels and icon changes */
+  --easing: ease-out;
 }
 </style>
 
@@ -51,24 +58,27 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--color-background); color: var(--color-text); font: var(--size-body) / var(--line-height) var(--font); }
 h1, h2, h3, h4, p, ul, ol { margin: 0; }
-button, input { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 a { color: var(--color-action); }
 :focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
 
 /* Type */
-.banner-large { font-size: var(--size-banner-large); font-weight: 700; }
-.banner-small { font-size: var(--size-banner-small); font-weight: 700; }
-.header-large { font-size: var(--size-header-large); font-weight: 700; }
-.header-medium { font-size: var(--size-header-medium); font-weight: 700; }
-.header-small { font-size: var(--size-header-small); font-weight: 700; }
+.banner-large { font-family: var(--font-accent); font-size: var(--size-banner-large); font-weight: 700; }
+.banner-small { font-family: var(--font-accent); font-size: var(--size-banner-small); font-weight: 700; }
+.header-large { font-family: var(--font-accent); font-size: var(--size-header-large); font-weight: 700; }
+.header-medium { font-family: var(--font-accent); font-size: var(--size-header-medium); font-weight: 700; }
+.header-small { font-family: var(--font-accent); font-size: var(--size-header-small); font-weight: 700; }
+.mono { font-family: var(--font-mono); }
 .subheader { font-size: var(--size-body); font-weight: 700; }
 
 /* Buttons */
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-height); padding: 0 16px; border: 1px solid var(--color-action); border-radius: var(--radius); background: var(--color-background); color: var(--color-action); font-weight: 700; cursor: pointer; }
-.button:hover { background: var(--color-gray-box); }
-.button-solid, .button-solid:hover { background: var(--color-action); color: var(--color-on-action); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-height); padding: 0 16px; border: 1px solid var(--color-action); border-radius: var(--radius); background: var(--color-background); color: var(--color-action); font-weight: 700; cursor: pointer; transition: background-color var(--duration-fast) var(--easing); }
+.button-solid { background: var(--color-action); color: var(--color-on-action); }
 .button-neutral { border-color: var(--color-border); color: var(--color-text); }
 .button-icon { width: var(--control-height); padding: 0; border-color: transparent; color: var(--color-text); }
+/* Hover: the background gets darker. Nothing else changes. */
+.button:hover { background: color-mix(in srgb, var(--color-background) 92%, black); }
+.button-solid:hover { background: color-mix(in srgb, var(--color-action) 80%, black); }
 .button:disabled { border-color: var(--color-border); background: var(--color-gray-box); color: var(--color-disabled-text); cursor: not-allowed; }
 .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -83,6 +93,46 @@ a { color: var(--color-action); }
 .input { width: 100%; min-height: var(--control-height); padding: 0 12px; border: var(--border); border-radius: var(--radius); background: var(--color-background); }
 .input:disabled { background: var(--color-gray-box); color: var(--color-disabled-text); opacity: 1; cursor: not-allowed; }
 .field-hint { display: block; margin-top: 6px; }
+textarea.input { display: block; min-height: 80px; padding: 10px 12px; resize: vertical; }
+.input[type="file"] { height: var(--control-height); padding: 0 12px 0 0; }
+.input::file-selector-button { height: 100%; margin-right: 12px; padding: 0 16px; border: 0; border-right: var(--border); background: var(--color-background); color: var(--color-text); font: inherit; font-weight: 700; cursor: pointer; }
+.input::file-selector-button:hover { background: color-mix(in srgb, var(--color-background) 92%, black); }
+.choices { margin: 0; padding: 0; border: 0; }
+.choices legend { padding: 0; font-weight: 700; }
+.choice { display: flex; align-items: center; gap: 12px; min-height: var(--control-height); }
+.choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-action); }
+.combo { border: var(--border); border-radius: var(--radius); background: var(--color-background); }
+.combo:has(textarea:focus-visible) { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.combo textarea { display: block; width: 100%; padding: 12px 12px 0; border: 0; outline: 0; background: none; resize: none; }
+.combo-actions { display: flex; align-items: center; padding: 4px; }
+
+/* Logo */
+.logo { display: inline-flex; align-items: center; gap: 8px; color: var(--color-action); font-size: var(--size-header-medium); font-weight: 700; line-height: 1; }
+.logo-mark { width: 32px; height: 32px; flex: none; fill: currentColor; }
+.logo-black { color: var(--color-text); }
+.logo-reverse { color: var(--color-background); }
+
+/* Images */
+.image-fill { display: block; width: 100%; height: 100%; object-fit: cover; }
+.image-fit { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-gray-box); }
+.image-inline { display: inline; height: 20px; vertical-align: middle; }
+.image-box { display: inline-block; width: 160px; margin: 0 12px 12px 0; padding: 8px; border: var(--border); vertical-align: top; }
+/* Set the photo with style="background-image: linear-gradient(...), url(...)" */
+.image-background { padding: 48px 32px; background-position: center; background-size: cover; color: #ffffff; }
+
+/* Motion */
+.sticky-top { position: sticky; top: 0; border-bottom: var(--border); background: var(--color-background); }
+.sticky-bottom { position: sticky; bottom: 0; border-top: var(--border); background: var(--color-background); }
+.draw { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: draw 600ms var(--easing) both; } /* needs pathLength="1" */
+.spinner { width: 32px; height: 32px; fill: none; stroke: var(--color-action); stroke-width: 3; animation: spin 900ms linear infinite; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .draw { animation: none; stroke-dashoffset: 0; }
+  .spinner { animation: pulse 1600ms ease-in-out infinite; }
+}
 
 /* Layouts */
 .banner { padding: 48px 32px; border-bottom: var(--border); background: var(--color-gray-box); }
@@ -128,13 +178,23 @@ a { color: var(--color-action); }
 .example { margin-top: 16px; border: var(--border); overflow: hidden; }
 .example.open { overflow: visible; }
 .example-name { margin-top: 32px; }
+.logo-box { display: grid; place-items: center; min-height: 120px; margin-bottom: 8px; padding: 16px; border: var(--border); }
 .swatch { height: 72px; margin-bottom: 8px; border: var(--border); }
 code { font: inherit; font-weight: 700; }
+.state-scroll { overflow-x: auto; }
+.states { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; }
+.states th, .states td { width: 20%; padding: 12px 12px 12px 0; border-bottom: var(--border); }
+/* Frozen copies of :hover and :focus-visible, so the table can show them. */
+.is-hover { background: color-mix(in srgb, var(--color-background) 92%, black); }
+.button-solid.is-hover { background: color-mix(in srgb, var(--color-action) 80%, black); }
+.is-focus { outline: 2px solid var(--color-text); outline-offset: 2px; }
 </style>
 </head>
 
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Placeholder logo mark. Replace it with your own, in one color. -->
+  <symbol id="logo-mark" viewBox="0 0 24 24"><path d="M2 2h20v20H2z"/></symbol>
   <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
   <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
   <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
@@ -142,6 +202,9 @@ code { font: inherit; font-weight: 700; }
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
   <symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
 </svg>
 
 <header class="banner">
@@ -169,7 +232,10 @@ code { font: inherit; font-weight: 700; }
   <section id="rules-typography">
     <h3 class="header-small">Typography</h3>
     <ul>
-      <li>Use one typeface: <code data-token="--font">--font</code>.</li>
+      <li>The body font is <code data-token="--font">--font</code>. Use it for everything people read or press.</li>
+      <li>The accent font is <code data-token="--font-accent">--font-accent</code>. Use it only for banner and page headers, never for body copy, buttons or labels.</li>
+      <li>The mono font is <code data-token="--font-mono">--font-mono</code>. Use it only for code, IDs and columns of numbers.</li>
+      <li>Never add a fourth font. Load regular and bold only.</li>
       <li>All body copy is <code data-token="--size-body">--size-body</code>.</li>
       <li>Subheaders are body size in bold.</li>
       <li>Page headers are <code data-token="--size-header-small">--size-header-small</code>, <code data-token="--size-header-medium">--size-header-medium</code> or <code data-token="--size-header-large">--size-header-large</code>.</li>
@@ -186,6 +252,7 @@ code { font: inherit; font-weight: 700; }
       <li>Each page has one main action. It is the only solid button.</li>
       <li>Other buttons are outlined in the action color.</li>
       <li>Minor buttons, or many buttons in one place, are neutral.</li>
+      <li>On hover, a button's background gets darker. Nothing else changes: no shadow, movement, or new text or border color.</li>
       <li>Icon buttons are always black and always have an <code>aria-label</code>.</li>
     </ul>
   </section>
@@ -203,7 +270,68 @@ code { font: inherit; font-weight: 700; }
     <ul>
       <li>Inputs are at least <code data-token="--control-height">--control-height</code> high.</li>
       <li>Labels sit outside the field and are always visible. Never use a placeholder as the label.</li>
-      <li>Disabled inputs must look disabled: gray box background and gray text.</li>
+      <li>Match the input to the answer:
+        <ul>
+          <li>Text: a short answer on one line.</li>
+          <li>Text area: an answer longer than one line.</li>
+          <li>Radio buttons: pick one, when there are up to five options.</li>
+          <li>Checkboxes: pick any number.</li>
+          <li>Date and time: use the native pickers.</li>
+          <li>File: say which types and sizes are accepted.</li>
+          <li>Audio: a record button, with a file upload as the alternative.</li>
+          <li>Combo input, for chat: text, attachment and voice in one box, with send on the right.</li>
+        </ul>
+      </li>
+      <li>Give radio buttons and checkboxes a group label. The whole row is the tap target.</li>
+    </ul>
+  </section>
+
+  <section id="rules-states">
+    <h3 class="header-small">States</h3>
+    <ul>
+      <li>Every control has four states: default, hover, focus and disabled.</li>
+      <li>Hover: the button background gets darker. Text inputs show the text cursor instead.</li>
+      <li>Focus: a 2px outline in <code data-token="--color-text">--color-text</code>, 2px away from the control. Never remove it: people who use a keyboard need it.</li>
+      <li>Disabled: gray box background, <code data-token="--color-disabled-text">--color-disabled-text</code> text and no hover. Say why it is disabled when you can.</li>
+    </ul>
+  </section>
+
+  <section id="rules-logo">
+    <h3 class="header-small">Logo</h3>
+    <ul>
+      <li>Combined logo (icon and wordmark): the default.</li>
+      <li>Wordmark: wide and short spaces.</li>
+      <li>Icon: small or square spaces, such as the favicon, app icon and collapsed side nav. Never smaller than 24px.</li>
+      <li>Full color on white or gray boxes. Black for one-color use. White (reverse) on black or on the action color.</li>
+      <li>Keep clear space of half the icon's height on every side.</li>
+      <li>Place it at the far left of the top nav, at the top of the side nav, or above the form in a centered view. Link it to the home page in navigation.</li>
+      <li>Show it once per screen. Never stretch, recolor or add effects to it.</li>
+    </ul>
+  </section>
+
+  <section id="rules-images">
+    <h3 class="header-small">Images</h3>
+    <ul>
+      <li>Fill (<code>object-fit: cover</code>) for photos, cards and avatars. The edges may be cropped.</li>
+      <li>Fit (<code>object-fit: contain</code>) for logos and products that must show in full.</li>
+      <li>Never stretch an image.</li>
+      <li>Background images are decoration only. Put a dark layer between the photo and white text.</li>
+      <li>Inline: small images that sit in a sentence. Inline block: an image and its caption as one box, side by side. Block: everything else.</li>
+      <li>Write alt text for images that carry meaning. Use <code>alt=""</code> for decoration.</li>
+    </ul>
+  </section>
+
+  <section id="rules-motion">
+    <h3 class="header-small">Motion</h3>
+    <ul>
+      <li>Animate only to show what changed or that something is happening.</li>
+      <li>Hover and press take <code data-token="--duration-fast">--duration-fast</code>. Menus, panels and icon changes take <code data-token="--duration">--duration</code>. Nothing people wait for takes longer than 300ms.</li>
+      <li>Use <code data-token="--easing">--easing</code>. Use linear only for spinners and progress.</li>
+      <li>Prefer animating transform and opacity.</li>
+      <li>Sticky elements need a solid background, a border, and a top or bottom value.</li>
+      <li>SVG: draw lines with <code>pathLength="1"</code>. Before rotating a part, set <code>transform-box: fill-box</code> and <code>transform-origin: center</code>.</li>
+      <li>Loop only while people wait.</li>
+      <li>Always support <code>prefers-reduced-motion</code>.</li>
     </ul>
   </section>
 
@@ -252,6 +380,7 @@ code { font: inherit; font-weight: 700; }
       <li><span class="header-small">Page header</span><span class="push" data-value="--size-header-small">--size-header-small</span></li>
       <li><span class="subheader">Subheader</span><span class="push" data-value="--size-body">--size-body</span></li>
       <li><span>Body copy</span><span class="push" data-value="--size-body">--size-body</span></li>
+      <li><span class="mono">INV-00418 &nbsp; 1,200.00</span><span class="push">Mono</span></li>
     </ul>
   </section>
 
@@ -282,6 +411,97 @@ code { font: inherit; font-weight: 700; }
       <label class="field"><span class="field-label">Full name</span><input class="input" value="Maya Okafor"></label>
       <label class="field"><span class="field-label">City</span><input class="input"></label>
       <label class="field"><span class="field-label">Email</span><input class="input" value="maya@example.com" disabled><span class="field-hint">Managed by your company.</span></label>
+    </div>
+    <div class="columns" style="margin-top:24px">
+      <label class="field"><span class="field-label">Notes (text area)</span><textarea class="input"></textarea></label>
+      <fieldset class="choices"><legend>Delivery (radio, pick one)</legend>
+        <label class="choice"><input type="radio" name="delivery" checked>Standard</label>
+        <label class="choice"><input type="radio" name="delivery">Express</label>
+      </fieldset>
+      <fieldset class="choices"><legend>Updates (checkbox, pick any)</legend>
+        <label class="choice"><input type="checkbox" checked>Email</label>
+        <label class="choice"><input type="checkbox">Text message</label>
+      </fieldset>
+    </div>
+    <div class="columns" style="margin-top:24px">
+      <label class="field"><span class="field-label">Date</span><input class="input" type="date"></label>
+      <label class="field"><span class="field-label">Time</span><input class="input" type="time"></label>
+      <label class="field"><span class="field-label">File</span><input class="input" type="file" accept=".pdf,.png"><span class="field-hint">PDF or PNG, up to 10 MB.</span></label>
+    </div>
+    <div class="columns" style="margin-top:24px">
+      <div>
+        <p class="field-label">Audio</p>
+        <div class="row"><button type="button" class="button button-neutral"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>&nbsp;Record</button><span>or upload a file</span></div>
+        <input class="input" style="margin-top:12px" type="file" accept="audio/*" aria-label="Upload an audio file">
+      </div>
+      <div>
+        <label class="field-label" for="combo">Message (combo input)</label>
+        <div class="combo">
+          <textarea id="combo" rows="2"></textarea>
+          <div class="combo-actions">
+            <button type="button" class="button button-icon" aria-label="Attach a file"><svg class="icon" aria-hidden="true"><use href="#i-paperclip"/></svg></button>
+            <button type="button" class="button button-icon" aria-label="Record a voice message"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
+            <button type="button" class="button button-icon push" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="show-states">
+    <h3 class="header-small">States</h3>
+    <div class="state-scroll"><table class="states">
+      <thead><tr><td></td><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focus</th><th scope="col">Disabled</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Solid</th><td><button type="button" class="button button-solid">Save</button></td><td><button type="button" class="button button-solid is-hover">Save</button></td><td><button type="button" class="button button-solid is-focus">Save</button></td><td><button type="button" class="button button-solid" disabled>Save</button></td></tr>
+        <tr><th scope="row">Outline</th><td><button type="button" class="button ">Preview</button></td><td><button type="button" class="button  is-hover">Preview</button></td><td><button type="button" class="button  is-focus">Preview</button></td><td><button type="button" class="button " disabled>Preview</button></td></tr>
+        <tr><th scope="row">Neutral</th><td><button type="button" class="button button-neutral">Open</button></td><td><button type="button" class="button button-neutral is-hover">Open</button></td><td><button type="button" class="button button-neutral is-focus">Open</button></td><td><button type="button" class="button button-neutral" disabled>Open</button></td></tr>
+        <tr><th scope="row">Icon</th><td><button type="button" class="button button-icon" aria-label="Edit"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button></td><td><button type="button" class="button button-icon is-hover" aria-label="Edit"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button></td><td><button type="button" class="button button-icon is-focus" aria-label="Edit"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button></td><td><button type="button" class="button button-icon" aria-label="Edit" disabled><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></button></td></tr>
+        <tr><th scope="row">Input</th><td><input class="input" aria-label="Default input" value="Text"></td><td><input class="input" aria-label="Hover input" value="Text"></td><td><input class="input is-focus" aria-label="Focused input" value="Text"></td><td><input class="input" aria-label="Disabled input" value="Text" disabled></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="show-logo">
+    <h3 class="header-small">Logo</h3>
+    <div class="columns">
+      <div><div class="logo-box" style="background:var(--color-background)"><span class="logo " role="img" aria-label="[Product name] logo"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span aria-hidden="true">[Product name]</span></span></div><p class="subheader">Combined</p><p>Full color, on white</p></div>
+      <div><div class="logo-box" style="background:var(--color-background)"><span class="logo " role="img" aria-label="[Product name] logo"><span aria-hidden="true">[Product name]</span></span></div><p class="subheader">Wordmark</p><p>Full color, on white</p></div>
+      <div><div class="logo-box" style="background:var(--color-background)"><span class="logo " role="img" aria-label="[Product name] logo"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg></span></div><p class="subheader">Icon</p><p>Full color, on white</p></div>
+    </div>
+    <div class="columns" style="margin-top:24px">
+      <div><div class="logo-box" style="background:var(--color-background)"><span class="logo logo-black" role="img" aria-label="[Product name] logo"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span aria-hidden="true">[Product name]</span></span></div><p class="subheader">Black</p><p>One-color use</p></div>
+      <div><div class="logo-box" style="background:var(--color-text)"><span class="logo logo-reverse" role="img" aria-label="[Product name] logo"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span aria-hidden="true">[Product name]</span></span></div><p class="subheader">Reverse</p><p>On black</p></div>
+      <div><div class="logo-box" style="background:var(--color-action)"><span class="logo logo-reverse" role="img" aria-label="[Product name] logo"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span aria-hidden="true">[Product name]</span></span></div><p class="subheader">Reverse</p><p>On the action color</p></div>
+    </div>
+  </section>
+
+  <section id="show-images">
+    <h3 class="header-small">Images</h3>
+    <div class="columns">
+      <div><div style="height:220px;border:var(--border)"><img class="image-fill" alt="Mountains under a yellow sun" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22600%22%20height=%22400%22%20viewBox=%220%200%20600%20400%22%3E%3Crect%20width=%22600%22%20height=%22400%22%20fill=%22%23bcd9ea%22/%3E%3Ccircle%20cx=%22430%22%20cy=%22110%22%20r=%2252%22%20fill=%22%23ffcd00%22/%3E%3Cpath%20d=%22M0%20290%20170%20110%20330%20290z%22%20fill=%22%235b7f95%22/%3E%3Cpath%20d=%22M190%20300%20380%20160%20600%20310z%22%20fill=%22%233f6073%22/%3E%3Cpath%20d=%22M0%20280q150-50%20300%200t300%200v120H0z%22%20fill=%22%232f6b4f%22/%3E%3Cpath%20d=%22M0%20340q150-40%20300%200t300%200v60H0z%22%20fill=%22%23245640%22/%3E%3C/svg%3E"></div><p class="subheader" style="margin-top:8px">Fill</p><p>Crops the edges</p></div>
+      <div><div style="height:220px;border:var(--border)"><img class="image-fit" alt="Mountains under a yellow sun" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22600%22%20height=%22400%22%20viewBox=%220%200%20600%20400%22%3E%3Crect%20width=%22600%22%20height=%22400%22%20fill=%22%23bcd9ea%22/%3E%3Ccircle%20cx=%22430%22%20cy=%22110%22%20r=%2252%22%20fill=%22%23ffcd00%22/%3E%3Cpath%20d=%22M0%20290%20170%20110%20330%20290z%22%20fill=%22%235b7f95%22/%3E%3Cpath%20d=%22M190%20300%20380%20160%20600%20310z%22%20fill=%22%233f6073%22/%3E%3Cpath%20d=%22M0%20280q150-50%20300%200t300%200v120H0z%22%20fill=%22%232f6b4f%22/%3E%3Cpath%20d=%22M0%20340q150-40%20300%200t300%200v60H0z%22%20fill=%22%23245640%22/%3E%3C/svg%3E"></div><p class="subheader" style="margin-top:8px">Fit</p><p>Shows everything</p></div>
+    </div>
+    <h4 class="subheader example-name">Background</h4>
+    <div class="image-background" style="margin-top:16px;background-image:linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)), url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22600%22%20height=%22400%22%20viewBox=%220%200%20600%20400%22%3E%3Crect%20width=%22600%22%20height=%22400%22%20fill=%22%23bcd9ea%22/%3E%3Ccircle%20cx=%22430%22%20cy=%22110%22%20r=%2252%22%20fill=%22%23ffcd00%22/%3E%3Cpath%20d=%22M0%20290%20170%20110%20330%20290z%22%20fill=%22%235b7f95%22/%3E%3Cpath%20d=%22M190%20300%20380%20160%20600%20310z%22%20fill=%22%233f6073%22/%3E%3Cpath%20d=%22M0%20280q150-50%20300%200t300%200v120H0z%22%20fill=%22%232f6b4f%22/%3E%3Cpath%20d=%22M0%20340q150-40%20300%200t300%200v60H0z%22%20fill=%22%23245640%22/%3E%3C/svg%3E')"><p class="banner-small">Walk the high route</p><p>Five days, four huts, one guide.</p></div>
+    <h4 class="subheader example-name">Inline and inline block</h4>
+    <p style="margin:16px 0">Look for the <img class="image-inline" alt="mountain" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22600%22%20height=%22400%22%20viewBox=%220%200%20600%20400%22%3E%3Crect%20width=%22600%22%20height=%22400%22%20fill=%22%23bcd9ea%22/%3E%3Ccircle%20cx=%22430%22%20cy=%22110%22%20r=%2252%22%20fill=%22%23ffcd00%22/%3E%3Cpath%20d=%22M0%20290%20170%20110%20330%20290z%22%20fill=%22%235b7f95%22/%3E%3Cpath%20d=%22M190%20300%20380%20160%20600%20310z%22%20fill=%22%233f6073%22/%3E%3Cpath%20d=%22M0%20280q150-50%20300%200t300%200v120H0z%22%20fill=%22%232f6b4f%22/%3E%3Cpath%20d=%22M0%20340q150-40%20300%200t300%200v60H0z%22%20fill=%22%23245640%22/%3E%3C/svg%3E"> sign at the north gate.</p>
+    <div><figure class="image-box"><img class="image-fill" alt="Mountains under a yellow sun" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22600%22%20height=%22400%22%20viewBox=%220%200%20600%20400%22%3E%3Crect%20width=%22600%22%20height=%22400%22%20fill=%22%23bcd9ea%22/%3E%3Ccircle%20cx=%22430%22%20cy=%22110%22%20r=%2252%22%20fill=%22%23ffcd00%22/%3E%3Cpath%20d=%22M0%20290%20170%20110%20330%20290z%22%20fill=%22%235b7f95%22/%3E%3Cpath%20d=%22M190%20300%20380%20160%20600%20310z%22%20fill=%22%233f6073%22/%3E%3Cpath%20d=%22M0%20280q150-50%20300%200t300%200v120H0z%22%20fill=%22%232f6b4f%22/%3E%3Cpath%20d=%22M0%20340q150-40%20300%200t300%200v60H0z%22%20fill=%22%23245640%22/%3E%3C/svg%3E"><figcaption class="subheader" style="margin-top:8px">Day one</figcaption></figure><figure class="image-box"><img class="image-fill" alt="Mountains under a yellow sun" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22600%22%20height=%22400%22%20viewBox=%220%200%20600%20400%22%3E%3Crect%20width=%22600%22%20height=%22400%22%20fill=%22%23bcd9ea%22/%3E%3Ccircle%20cx=%22430%22%20cy=%22110%22%20r=%2252%22%20fill=%22%23ffcd00%22/%3E%3Cpath%20d=%22M0%20290%20170%20110%20330%20290z%22%20fill=%22%235b7f95%22/%3E%3Cpath%20d=%22M190%20300%20380%20160%20600%20310z%22%20fill=%22%233f6073%22/%3E%3Cpath%20d=%22M0%20280q150-50%20300%200t300%200v120H0z%22%20fill=%22%232f6b4f%22/%3E%3Cpath%20d=%22M0%20340q150-40%20300%200t300%200v60H0z%22%20fill=%22%23245640%22/%3E%3C/svg%3E"><figcaption class="subheader" style="margin-top:8px">Day two</figcaption></figure></div>
+  </section>
+
+  <section id="show-motion">
+    <h3 class="header-small">Motion</h3>
+    <div class="columns">
+      <div class="card"><p class="subheader">Transition</p><p style="margin-bottom:16px">Hover to see it.</p><button type="button" class="button">Preview</button></div>
+      <div class="card"><p class="subheader">Draw a line</p><p style="margin-bottom:16px">Plays once, for success.</p><svg width="40" height="40" viewBox="0 0 24 24" role="img" aria-label="Done"><path class="draw" pathLength="1" d="m4 12 5 5L20 6"/></svg></div>
+      <div class="card"><p class="subheader">Spinner</p><p style="margin-bottom:16px">Only while people wait.</p><svg class="spinner" viewBox="0 0 24 24" role="img" aria-label="Loading"><circle cx="12" cy="12" r="10" pathLength="1" stroke-dasharray="0.25 0.75"/></svg></div>
+    </div>
+    <h4 class="subheader example-name">Sticky header</h4>
+    <div class="example" style="height:180px;overflow-y:auto" tabindex="0" role="region" aria-label="Sticky header example">
+      <p class="sticky-top subheader" style="padding:12px 16px">Monday</p>
+      <p style="padding:20px 16px">Color</p><p style="padding:20px 16px">Typography</p><p style="padding:20px 16px">White space</p>
+      <p class="sticky-top subheader" style="padding:12px 16px">Tuesday</p>
+      <p style="padding:20px 16px">Grid</p><p style="padding:20px 16px">Buttons</p><p style="padding:20px 16px">Inputs</p>
     </div>
   </section>
 

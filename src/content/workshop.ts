@@ -24,12 +24,37 @@ export const topics: Topic[] = [
     lessons: [
       { slug: "colors", title: "Colors" },
       { slug: "typography", title: "Typography" },
+      { slug: "fonts", title: "Fonts" },
       { slug: "surfaces", title: "Cards and surfaces" },
       { slug: "buttons", title: "Buttons" },
       { slug: "inputs", title: "Inputs" },
+      { slug: "input-types", title: "Input types" },
+      { slug: "states", title: "States" },
+      { slug: "logo", title: "Logo" },
+      { slug: "images", title: "Images" },
       { slug: "layouts", title: "Layouts" },
       { slug: "navigation", title: "Navigation" },
       { slug: "build-yours", title: "Build your design system" },
+      { slug: "shadcn", title: "Advanced: shadcn/ui" },
+    ],
+  },
+  {
+    slug: "animation",
+    title: "Animation",
+    lessons: [
+      { slug: "transitions", title: "Transitions" },
+      { slug: "sticky", title: "Sticky" },
+    ],
+  },
+  {
+    slug: "svg-animation",
+    title: "SVG Animation",
+    lessons: [
+      { slug: "draw", title: "Draw a line" },
+      { slug: "transform", title: "Turn a part" },
+      { slug: "icons", title: "Change an icon" },
+      { slug: "follow-a-path", title: "Follow a path" },
+      { slug: "loaders", title: "Loaders" },
     ],
   },
   {
